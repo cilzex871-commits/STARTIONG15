@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran lomba STARTION</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        header h1 {
+            position: relative;
+            font-size: 4em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px rgba(102, 126, 234, 0.8), 0 0 40px rgba(102, 126, 234, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(102, 126, 234, 0.8), 0 0 40px rgba(102, 126, 234, 0.5); }
+            to { text-shadow: 0 0 30px rgba(102, 126, 234, 1), 0 0 60px rgba(102, 126, 234, 0.8); }
+        }
+
+        header h1 .it {
+            color: #4ff3ff;
+            text-shadow: 0 0 20px #4ff3ff, 0 0 40px #4ff3ff;
+        }
+
+        header p {
+            position: relative;
+            font-size: 1.3em;
+            color: #b3d9ff;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            position: relative;
+            max-width: 1200px;
+            margin: -50px auto 40px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .tab-container {
+            display: none;
+        }
+
+        .tab-container.active {
+            display: block;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        section:hover::before {
+            left: 100%;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        section p {
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .btn, .ntb, .whatsapp-btn {
+            display: inline-block;
+            margin: 15px 10px 10px 0;
+            padding: 15px 35px;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn::before, .ntb::before, .whatsapp-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn:hover::before, .ntb:hover::before, .whatsapp-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .ntb {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .ntb:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(108, 117, 125, 0.4);
+        }
+
+        .icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        footer {
+            position: relative;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin-top: 40px;
+            color: white;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            
+            section {
+                padding: 25px;
+            }
+
+            section h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation" id="particles"></div>
+
+    <header>
+        <h1><span class="it">STARTION</span></h1>
+        <p>SMASA TECHNOLOGY ART COMPETITION</p>
+    </header>
+
+    <div class="container">
+        <!-- Tab Utama -->
+        <div class="tab-container active" id="mainTab">
+            <section id="penjelasan">
+                <div class="icon">💻</div>
+                <h2>Penjelasan Lomba</h2>
+                <p>Lomba IT ini adalah kompetisi yang dirancang untuk mahasiswa dan profesional di bidang Teknologi Informasi. Peserta akan diuji dalam berbagai aspek seperti pemrograman, jaringan, keamanan siber, dan inovasi teknologi. Lomba ini bertujuan untuk meningkatkan keterampilan dan kreativitas dalam dunia IT.</p>
+            </section>
+
+            <section id="juknis">
+                <div class="icon">📋</div>
+                <h2>Juknis Lomba</h2>
+                <p>Untuk panduan lengkap lomba, silakan unduh atau lihat dokumen berikut:</p>
+                <a href="https://drive.google.com/drive/folders/1cC058wnF9t_0F-U1mcMUnxlsZr2O1-8T" class="btn" target="_blank">Lihat Juknis di Google Drive</a>
+            </section>
+
+            <section id="pendaftaran">
+                <div class="icon">✍️</div>
+                <h2>Forum Pendaftaran</h2>
+                <p>Untuk mendaftar, silakan isi formulir pendaftaran melalui Google Form berikut:</p>
+                <button class="btn" onclick="showTab('g1Tab')">Daftar via Google Form G1</button>
+                <button class="ntb" onclick="showTab('g2Tab')">Daftar via Google Form G2</button>
+            </section>
+
+            <section id="contact">
+                <div class="icon">📞</div>
+                <h2>Info Contact Person</h2>
+                <p><strong>Email:</strong> iscg15smasa@gmail.com</p>
+                <p><strong>Jl. Kap kasihin HS No.4, Cangkringan, Bogo, Kec.Nganjuk, Kabupaten Nganjuk, Jawa timur 64415</strong></p>
+                <p>Untuk informasi lebih lanjut, bergabung dengan saluran WhatsApp dibawah ini.</p>
+                <a href="https://whatsapp.com/channel/0029Vb6kFhmDZ4LYN7JdNL1n" class="whatsapp-btn" target="_blank">Hubungi via saluran WhatsApp</a>
+            </section>
+        </div>
+
+        <!-- Tab G1 -->
+        <div class="tab-container" id="g1Tab">
+            <section>
+                <button class="back-btn" onclick="showTab('mainTab')">← Kembali</button>
+                <div class="icon">🎬</div>
+                <h2>Pilih Kategori Lomba G1</h2>
+                <p>Silakan pilih kategori lomba yang ingin Anda ikuti:</p>
+                <a href="https://forms.google.com/example" class="btn" target="_blank">Videografi</a>
+                <a href="https://forms.google.com/example" class="ntb" target="_blank">Poster Digital</a>
+            </section>
+        </div>
+
+        <!-- Tab G2 -->
+        <div class="tab-container" id="g2Tab">
+            <section>
+                <button class="back-btn" onclick="showTab('mainTab')">← Kembali</button>
+                <div class="icon">🎨</div>
+                <h2>Pilih Kategori Lomba G2</h2>
+                <p>Silakan pilih kategori lomba yang ingin Anda ikuti:</p>
+                <a href="https://forms.google.com/example" class="btn" target="_blank">Videografi</a>
+                <a href="https://forms.google.com/example" class="ntb" target="_blank">Poster Digital</a>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ISC. Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+        // Particle animation
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Tab switching function
+        function showTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-container');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Re-observe sections for animation
+            const sections = document.querySelectorAll('#' + tabId + ' section');
+            sections.forEach(section => {
+                section.classList.remove('visible');
+                setTimeout(() => section.classList.add('visible'), 100);
+            });
+        }
+
+        // Intersection Observer for sections
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
